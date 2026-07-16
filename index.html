@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Richmiles Agreement Form</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Firebase SDK -->
+    <script type="module" src="script.js"></script>
+</head>
+<body>
+    <div class="background-overlay"></div>
+    <div class="container">
+        <header>
+            <div class="title-container">
+                <h1>Richmiles <span class="highlight">Agreement</span> System</h1>
+            </div>
+        </header>
+
+        <!-- Welcome Screen -->
+        <div class="welcome-screen" id="welcomeScreen">
+            <div class="welcome-card">
+                <h2><i class="fas fa-handshake"></i> Welcome to Richmiles</h2>
+                <p>Please select an option to continue:</p>
+                
+                <div class="option-buttons">
+                    <button id="existingEmployerBtn" class="option-btn" style="display: none;">
+                        <i class="fas fa-user-check"></i>
+                        <span>Existing Employee</span>
+                    </button>
+                    <button id="newEmployerBtn" class="option-btn">
+                        <i class="fas fa-user-plus"></i>
+                        <span>New Employee</span>
+                    </button>
+                    <button id="addEmployeeBtn" class="option-btn" style="display: none;">
+                        <i class="fas fa-user-cog"></i>
+                        <span>Admin Add Employee</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Existing Employee Login -->
+        <div class="login-section" id="existingEmployerLogin" style="display: none;">
+            <div class="login-card">
+                <h2><i class="fas fa-user-check"></i> Existing Employee Login</h2>
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Select Employee:</label>
+                    <select id="existingEmployerSelect" class="form-control">
+                        <option value="">-- Select Employee --</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> Password:</label>
+                    <input type="password" id="existingEmployerPassword" class="form-control" placeholder="Enter password">
+                </div>
+                <div class="button-group">
+                    <button id="backToWelcomeBtn" class="back-btn"><i class="fas fa-arrow-left"></i> Back</button>
+                    <button id="existingEmployerLoginBtn" class="login-btn"><i class="fas fa-sign-in-alt"></i> Login</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- New Employee Login -->
+        <div class="login-section" id="newEmployerLogin" style="display: none;">
+            <div class="login-card">
+                <h2><i class="fas fa-user-plus"></i> New Employee Login</h2>
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Your Name:</label>
+                    <input type="text" id="newEmployerName" class="form-control" placeholder="Enter your name">
+                </div>
+                <div class="button-group">
+                    <button id="backToWelcomeBtn2" class="back-btn"><i class="fas fa-arrow-left"></i> Back</button>
+                    <button id="newEmployerLoginBtn" class="login-btn"><i class="fas fa-sign-in-alt"></i> Continue</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Add Employee Login -->
+        <div class="login-section" id="addEmployeeLogin" style="display: none;">
+            <div class="login-card">
+                <h2><i class="fas fa-user-cog"></i> Admin Add Employee</h2>
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Employee Name:</label>
+                    <input type="text" id="addEmployeeName" class="form-control" placeholder="Enter employee name">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> Admin Password:</label>
+                    <input type="password" id="addEmployeePassword" class="form-control" placeholder="Enter admin password">
+                </div>
+                <div class="button-group">
+                    <button id="backToWelcomeBtn3" class="back-btn"><i class="fas fa-arrow-left"></i> Back</button>
+                    <button id="addEmployeeLoginBtn" class="login-btn"><i class="fas fa-sign-in-alt"></i> Continue</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Employee Handbook -->
+        <div class="handbook-section" id="handbookSection" style="display: none;">
+            <div class="handbook-card">
+                <h2><i class="fas fa-book"></i> Employee Handbook</h2>
+                <div class="handbook-content">
+                    <h3>Welcome to Richmiles</h3>
+                    <p>This handbook provides important information about your employment with Richmiles. Please read it carefully.</p>
+                    
+                    <h3>Company Overview</h3>
+                    <p>Richmiles is a leading juice shop chain dedicated to providing healthy and delicious beverages to our customers.</p>
+                    
+                    <h3>Employment Policies</h3>
+                    <ul>
+                        <li>All employees must arrive on time for their shifts</li>
+                        <li>Proper uniform must be worn during working hours</li>
+                        <li>Personal hygiene and cleanliness are essential</li>
+                        <li>Respect for colleagues and customers is mandatory</li>
+                        <li>No smoking or consumption of alcohol during working hours</li>
+                        <li>Mobile phones must be kept in lockers during working hours</li>
+                        <li>No unauthorized access to company systems or data</li>
+                    </ul>
+                    
+                    <h3>Working Hours</h3>
+                    <p>Working hours will be based on operational needs and may include weekends and public holidays. A 1-hour break will be provided on any day where you work more than 6 hours continuously.</p>
+                    
+                    <h3>Compensation</h3>
+                    <p>Compensation includes:</p>
+                    <ul>
+                        <li>Base salary</li>
+                        <li>Petrol allowance (if applicable)</li>
+                        <li>Sales performance incentives</li>
+                        <li>Commission on sales</li>
+                        <li>Other allowances as per company policy</li>
+                    </ul>
+                    
+                    <h3>Leave Policies</h3>
+                    <p>Employees are entitled to:</p>
+                    <ul>
+                        <li>Annual leave</li>
+                        <li>Sick leave</li>
+                        <li>Medical leave</li>
+                        <li>Emergency leave</li>
+                        <li>Other statutory leave as per labor laws</li>
+                    </ul>
+                    
+                    <h3>Confidentiality</h3>
+                    <p>All employees must maintain the confidentiality of:</p>
+                    <ul>
+                        <li>Company information</li>
+                        <li>Customer data</li>
+                        <li>Trade secrets</li>
+                        <li>Financial information</li>
+                        <li>Employee records</li>
+                    </ul>
+                    
+                    <h3>Termination</h3>
+                    <p>Employment may be terminated by either party with proper notice as per the employment agreement.</p>
+                </div>
+                <div class="button-group">
+                    <button id="backToNewEmployerBtn" class="back-btn"><i class="fas fa-arrow-left"></i> Back</button>
+                    <button id="agreeToHandbookBtn" class="agree-btn"><i class="fas fa-check"></i> I Agree</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Container -->
+        <div class="form-container" id="formContainer" style="display: none;">
+            <div class="form-header">
+                <h2 id="formTitle">Agreement</h2>
+                <div class="form-actions">
+                    <button id="printFormBtn" class="print-btn"><i class="fas fa-print"></i> Print</button>
+                    <button id="logoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                </div>
+            </div>
+
+            <form id="agreement-form">
+                <div class="form-section" id="section1">
+                    <h2>Basic Information</h2>
+                    <div class="form-group">
+                        <div class="field-with-checkbox">
+                            <input type="checkbox" id="agreementTypePermission" class="field-checkbox">
+                            <label><i class="fas fa-file-contract"></i> Agreement Type:</label>
+                        </div>
+                        <select id="agreementType" class="form-control">
+                            <option value="Employment">Employment Agreement</option>
+                            <option value="Contract">Contract Agreement</option>
+                            <option value="Internship">Internship Agreement</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <div class="field-with-checkbox">
+                            <input type="checkbox" id="datePermission" class="field-checkbox">
+                            <label><i class="fas fa-calendar"></i> Date:</label>
+                        </div>
+                        <input type="date" id="date" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <div class="field-with-checkbox">
+                            <input type="checkbox" id="employerNameFieldPermission" class="field-checkbox">
+                            <label><i class="fas fa-user"></i> Employer Name:</label>
+                        </div>
+                        <input type="text" id="employerNameField" class="form-control" readonly>
+                    </div>
+                    <div class="form-group">
+                        <div class="field-with-checkbox">
+                            <input type="checkbox" id="employeeNamePermission" class="field-checkbox">
+                            <label><i class="fas fa-user"></i> Employee Name:</label>
+                        </div>
+                        <input type="text" id="employeeName" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <div class="field-with-checkbox">
+                            <input type="checkbox" id="nricPermission" class="field-checkbox">
+                            <label><i class="fas fa-id-card"></i> NRIC:</label>
+                        </div>
+                        <input type="text" id="nric" class="form-control">
+                    </div>
+                    <div class="button-group">
+                        <button type="button" id="next-btn" class="next-btn"><i class="fas fa-arrow-right"></i> Next</button>
+                    </div>
+                </div>
+
+                <div class="form-section" id="section2" style="display: none;">
+                    <h2>Agreement</h2>
+                    <div class="form-group">
+                        <div class="field-with-checkbox">
+                            <input type="checkbox" id="jobTitlePermission" class="field-checkbox">
+                            <label><i class="fas fa-user-tie"></i> Job Title:</label>
+                        </div>
+                        <input type="text" id="jobTitle" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <div class="field-with-checkbox">
+                            <input type="checkbox" id="startDatePermission" class="field-checkbox">
+                            <label><i class="fas fa-calendar-check"></i> Start Date:</label>
+                        </div>
+                        <input type="date" id="startDate" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <div class="field-with-checkbox">
+                            <input type="checkbox" id="employmentTypePermission" class="field-checkbox">
+                            <label><i class="fas fa-clock"></i> Employment Type:</label>
+                        </div>
+                        <select id="employmentType" class="form-control">
+                            <option value="Full Time">Full Time</option>
+                            <option value="Part Time">Part Time</option>
+                            <option value="Internship">Internship</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <div class="field-with-checkbox">
+                            <input type="checkbox" id="workLocationPermission" class="field-checkbox">
+                            <label><i class="fas fa-map-marker-alt"></i> Work Location:</label>
+                        </div>
+                        <input type="text" id="workLocation" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <div class="field-with-checkbox">
+                            <input type="checkbox" id="workingHoursPermission" class="field-checkbox">
+                            <label><i class="fas fa-clock"></i> Working Hours:</label>
+                        </div>
+                        <div id="workingHoursText" class="working-hours-display"></div>
+                    </div>
+                    <div class="form-group">
+                        <div class="field-with-checkbox">
+                            <input type="checkbox" id="overtimeDetailsPermission" class="field-checkbox">
+                            <label><i class="fas fa-clock"></i> Overtime Details:</label>
+                        </div>
+                        <textarea id="overtimeDetails" class="form-control" rows="3" placeholder="Enter overtime details..."></textarea>
+                    </div>
+                    <div class="button-group">
+                        <button type="button" id="prev-btn" class="prev-btn"><i class="fas fa-arrow-left"></i> Previous</button>
+                        <button type="button" id="next-btn2" class="next-btn"><i class="fas fa-arrow-right"></i> Next</button>
+                    </div>
+                </div>
+
+                <div class="form-section" id="section3" style="display: none;">
+                    <h2><i class="fas fa-money-bill-wave"></i> Section 3: Additional Details</h2>
+                    <div class="form-group">
+                        <div class="field-with-checkbox">
+                            <input type="checkbox" id="salaryPermission" class="field-checkbox">
+                            <label><i class="fas fa-coins"></i> Salary:</label>
+                        </div>
+                        <div class="salary-input-group">
+                            <input type="number" id="salary" class="form-control">
+                            <select id="salaryType" class="form-control">
+                                <option value="month">per month</option>
+                                <option value="day">per day</option>
+                                <option value="hour">per hour</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="field-with-checkbox">
+                            <input type="checkbox" id="allowancesPermission" class="field-checkbox">
+                            <label><i class="fas fa-gift"></i> Allowances & Benefits:</label>
+                        </div>
+                        <div class="allowance-group">
+                            <div class="allowance-item">
+                                <label><i class="fas fa-gas-pump"></i> Petrol Allowance:</label>
+                                <input type="number" id="petrolAllowance" class="form-control">
+                            </div>
+                            <div class="allowance-item">
+                                <label><i class="fas fa-chart-line"></i> Sales Performance:</label>
+                                <input type="number" id="salesPerformance" class="form-control">
+                            </div>
+                            <div class="allowance-item">
+                                <label><i class="fas fa-percentage"></i> Commission:</label>
+                                <input type="number" id="commission" class="form-control">
+                            </div>
+                            <div class="allowance-item">
+                                <label><i class="fas fa-plus-circle"></i> Other Allowance:</label>
+                                <input type="text" id="otherAllowance" class="form-control" placeholder="Type">
+                                <input type="number" id="otherAllowanceAmount" class="form-control" placeholder="Amount">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="field-with-checkbox">
+                            <input type="checkbox" id="terminationDetailsPermission" class="field-checkbox">
+                            <label><i class="fas fa-file-contract"></i> Termination Details:</label>
+                        </div>
+                        <textarea id="terminationDetails" class="form-control" rows="3" placeholder="Enter termination details..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <div class="field-with-checkbox">
+                            <input type="checkbox" id="employeeSignaturePermission" class="field-checkbox">
+                            <label><i class="fas fa-signature"></i> Employee Signature:</label>
+                        </div>
+                        <input type="text" id="employeeSignature" class="form-control" placeholder="Enter your signature">
+                    </div>
+                    <div class="form-group">
+                        <div class="field-with-checkbox">
+                            <input type="checkbox" id="employeeSignatureDatePermission" class="field-checkbox">
+                            <label><i class="fas fa-calendar"></i> Signature Date:</label>
+                        </div>
+                        <input type="date" id="employeeSignatureDate" class="form-control">
+                    </div>
+                    <div class="button-group">
+                        <button type="button" id="prev-btn2" class="prev-btn"><i class="fas fa-arrow-left"></i> Previous</button>
+                        <button type="button" id="submit-btn" class="submit-btn"><i class="fas fa-check"></i> Submit</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Admin Settings Modal -->
+        <div class="admin-settings-modal" id="adminSettingsModal">
+            <div class="modal-content">
+                <h3><i class="fas fa-cog"></i> Admin Settings</h3>
+                <div class="form-group">
+                    <label><i class="fas fa-file-contract"></i> Agreement Type:</label>
+                    <select id="agreementTypeSelect" class="form-control">
+                        <option value="Employment">Employment</option>
+                        <option value="Contract">Contract</option>
+                        <option value="Internship">Internship</option>
+                    </select>
+                </div>
+                <p>Select which fields employees must fill in:</p>
+                <div class="field-permissions">
+                    <div class="field-permission">
+                        <input type="checkbox" id="employeeNamePermission" checked>
+                        <label for="employeeNamePermission">Employee Name</label>
+                    </div>
+                    <div class="field-permission">
+                        <input type="checkbox" id="nricPermission" checked>
+                        <label for="nricPermission">NRIC</label>
+                    </div>
+                    <div class="field-permission">
+                        <input type="checkbox" id="jobTitlePermission" checked>
+                        <label for="jobTitlePermission">Job Title</label>
+                    </div>
+                    <div class="field-permission">
+                        <input type="checkbox" id="startDatePermission">
+                        <label for="startDatePermission">Start Date</label>
+                    </div>
+                    <div class="field-permission">
+                        <input type="checkbox" id="employmentTypePermission">
+                        <label for="employmentTypePermission">Employment Type</label>
+                    </div>
+                    <div class="field-permission">
+                        <input type="checkbox" id="workLocationPermission">
+                        <label for="workLocationPermission">Work Location</label>
+                    </div>
+                    <div class="field-permission">
+                        <input type="checkbox" id="salaryPermission">
+                        <label for="salaryPermission">Salary</label>
+                    </div>
+                    <div class="field-permission">
+                        <input type="checkbox" id="allowancesPermission">
+                        <label for="allowancesPermission">Allowances & Benefits</label>
+                    </div>
+                </div>
+                <div class="modal-buttons">
+                    <button id="savePermissionsBtn" class="submit-btn"><i class="fas fa-save"></i> Save Settings</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html> 
